@@ -212,6 +212,68 @@ Article.create(title: "My title", description: "Some description", user_id: user
 user_2.articles
 ```
 
+## User validation
+
+```
+class User < ApplicationRecord
+    has_many :articles 
+
+    validates :name, presence: true, lenght: {minimum: 3, maximum: 25}
+
+end
+
+```
+
+### Rails console
+
+
+```
+reload!
+user_3 = User.new(name: "jo")
+user_3.valid?
+user_3.errors.full_messages
+```
+
+### 
+
+
+```
+
+```
+
+###
+
+
+```
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
