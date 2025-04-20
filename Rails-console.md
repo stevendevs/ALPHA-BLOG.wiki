@@ -265,7 +265,16 @@ end
 
 ```
 
+## Crear instancia de usuario
 
+```
+User.create(name: "John")
+
+user_2 = User.last 
+user_2.save
+user.2.id
+
+```
 
 
 
