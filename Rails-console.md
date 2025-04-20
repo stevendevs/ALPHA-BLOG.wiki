@@ -215,12 +215,15 @@ user_2.articles
 ## User validation
 
 ```
-class User < ApplicationRecord
-    has_many :articles 
 
-    validates :name, presence: true, lenght: {minimum: 3, maximum: 25}
+validates :name, 
+                presence: true, uniqueness: true ,
+                length: {minimum: 3, maximum: 25}
+validates :email, 
+                presence: true,
+                length: {minimum: 3, maximum: 25}
 
-end
+
 
 ```
 
@@ -234,30 +237,33 @@ user_3.valid?
 user_3.errors.full_messages
 ```
 
+## Validacion de correo
+
+
 ### 
 
 
 ```
+rails c
+
+URI::MailTo::EMAIL_REGEXP
+```
+### Validaciones 
+```
+class User < ApplicationRecord
+    has_many :articles 
+
+validates :name, 
+                presence: true, uniqueness: true ,
+                length: {minimum: 3, maximum: 25}
+validates :email, 
+                presence: true,
+                format: { with: URI::MailTo::EMAIL_REGEXP },
+                length: {minimum: 3, maximum: 25}
+
+end
 
 ```
-
-###
-
-
-```
-
-```
-
-
-
-
-
-
-
-
-
-
-
 
 
 
