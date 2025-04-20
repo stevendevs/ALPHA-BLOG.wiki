@@ -191,6 +191,27 @@ has_many :articles
 
 
 
+# Asociar articulos a usuarios 
+
+## Crear instancia de usuario
+
+```
+User.create(name: "John")
+
+user_2 = User.last 
+user_2.save
+user.2.id
+
+```
+
+## Asociar ese usuario con id 2 a un nuevo articulo
+
+```
+Article.create(title: "My title", description: "Some description", user_id: user_2.id)
+
+user_2.articles
+```
+
 
 
 
