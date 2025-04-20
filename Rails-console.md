@@ -327,7 +327,7 @@ end
 migrar
 
 ```
-rails db:migrate`
+rails db:migrate
 
 ```
 
@@ -350,7 +350,14 @@ resultado
 ```
  "$2a$12$XdFs49bW/6D8sB16mrt08.V8.c1Lpc77QNtBxFwCYrpbujDnkEGJq"
 ```
-
+Correr el comando nuevamente
+```
+BCrypt::Password.create("password")
+```
+resultado 
+```
+  "$2a$12$qOabHJNRXGwFk0Vaam.XQeeZhQgzfeYdAYA8PLdP6PYR4sy3JSdoq"
+```
 
 
 
