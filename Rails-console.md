@@ -276,10 +276,25 @@ user.2.id
 
 ```
 
+# Befor_save method
+Crear un usuario
+```
+rails c
+User.create(name: "Kev", email: "Kevindev@gmail.com", password: "123456")
+```
 
 
+### before_save implementation en user.rb
+ 
 
+```
+  before_save { self.email = email.downcase }```
 
+```
+```
+User.create(name: "Kss", email: "DEVSs@gmail.com", password: "123456" )   
+User.last.email
+```
 
 
 
