@@ -104,6 +104,38 @@ Article.find().destroy
   end
 ```
 Validaciones de longitud y presencia 
+```
+ reload!
+```
+## Crear articulo sin titulo y sin descripcion
+```
+ article = Article.new
+ article.save
+```
+## Ver mensajes de error 
+```
+ article.errors.full_messages
+
+```
+## Resolver errores
+```
+ article.title = ""
+ article.description = ""
+ article.save
+```
+## Crear articulo sin problema 
+```
+ article = Article.new(title: "title", description: "description")
+ article.save
+```
+
+
+
+
+
+
+
+
 
 
 
