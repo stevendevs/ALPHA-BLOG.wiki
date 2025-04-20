@@ -296,6 +296,63 @@ User.create(name: "Kss", email: "DEVSs@gmail.com", password: "123456" )
 User.last.email
 ```
 
+# Password security
+
+### hashing algorithm
+ descomentar la gema
+```
+ gem "bcrypt", "~> 3.1.7"
+bunde install 
+```
+### Agregar a el modelo usuarios una password segura
+
+```
+ has_secure_password
+```
+### Modificar la tabla
+
+``` 
+  rails g migration add_password_digest_to_users
+```
+### Agregar 
+```
+class AddPasswordDigestToUsers < ActiveRecord::Migration[8.0]
+  def change
+add_column :users, :password_digest, :string
+
+  end
+end
+
+```
+migrar
+
+``
+rails db:migrate`
+
+```
+
+## Probar en la consola
+
+```
+rails c
+
+User.all
+
+```
+
+El resultado es nill en password, como cambiarlo?
+
+## Crear un password hasheado
+```
+BCrypt::Password.create("password")
+```
+resultado 
+```
+ "$2a$12$XdFs49bW/6D8sB16mrt08.V8.c1Lpc77QNtBxFwCYrpbujDnkEGJq"
+```
+
+
+
 
 
 
