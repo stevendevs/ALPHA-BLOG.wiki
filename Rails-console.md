@@ -326,7 +326,7 @@ end
 ```
 migrar
 
-``
+```
 rails db:migrate`
 
 ```
