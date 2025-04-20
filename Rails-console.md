@@ -129,10 +129,65 @@ Validaciones de longitud y presencia
  article.save
 ```
 
+# 125. One-to-many associations demo with the rails console
+
+## Crear User resorces 
+```
+rails g scalffold User name:string
+```
+
+## Crear User resorces 
+```
+rails g scalffold User name:string
+
+rails db:migrate
+
+rails c
+
+User.all
+```
+## Crear usuario
+```
+
+rails c
+User.create(name: "Kevin")
+
+User.all
+
+User.save
+```
 
 
 
+# Asociar Usuarios y articulos 
+## Primero agregar la columna user_id en la tabla articles
+```
+rails g migration add_user_id_to_articles
+```
+Con ese comando generamos un archivo de migracion con un nombre adecuado, ahora se debe escribir en la migracion que deseamos hacer 
+```
+class AddUserIdToArticles < ActiveRecord::Migration[8.0]
+  def change
+    add_column :articles, :user_id, :int
+  end
+end
 
+
+rails db:migrate
+
+rails c
+```
+
+## Para la perspectiva del usuario ya está todo listo para la asociación agregando codigo en los modelos 
+
+### En article.rb
+```
+belongs_to :user
+```
+### En user.rb
+```
+has_many :articles
+```
 
 
 
