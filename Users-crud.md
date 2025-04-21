@@ -40,10 +40,18 @@ end
 ```
 <% gravatar_for @user, size: 200 %>
 ```
+## Agregar un correo real a un usuario creado 
 
+```
+rails c 
 
+user = User.find(3)
 
+user.email = "udemykevinalpizar@gmail.com"
 
+user.save
+```
+La imaagen debe cambiar si se recarga 
 
 
 
