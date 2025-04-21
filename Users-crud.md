@@ -16,7 +16,7 @@ hash = Digest::MDS.hexdigest(email_address)
 
 image_src = "https://www.gravatar.com/avatar/#{hash}"
 ```
-pegarlo en la web y para cambiar el tamaño =200 por ejemplo
+pegarlo en la web y para cambiar el tamaño ?s=200 por ejemplo
 
 ## Crear el codigo para poder mostrarlo en show.html.erb
 
@@ -32,12 +32,14 @@ def gravatar(user, options = { size:80 })
 email_address = user.email.downcase
 hash = Digest::MDS.hexdigest(email_address)
 size = options[:size]
-gravatar_url =  "https://www.gravatar.com/avatar/#{hash}?={size}"
+gravatar_url =  "https://www.gravatar.com/avatar/#{hash}?s={size}"
 image_tag(gravatar_url, alt: user:name)
 end
 ```
-
-
+80 es el por defecto pero en el show puedo cambiarlo 
+```
+<% gravatar_for @user, size: 200 %>
+```
 
 
 
