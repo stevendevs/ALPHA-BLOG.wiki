@@ -108,6 +108,9 @@ tambien se puede agregar link a los usuarios
 
 
 <%= time_ago_in_words(article.created_at) %> 
+<%= time_ago_in_words(user.created_at) %> 
+
+
 
 
  
