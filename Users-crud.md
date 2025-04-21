@@ -55,9 +55,33 @@ La imaagen debe cambiar si se recarga
 
 # Desplegar los articulos de ese usuario 
 Hay que tomar el mismo formato de articles con sus respectivas accions y agregarlo al show page 
+
+## 1. Crear un parcial de articles que se encuentra en index
+crear un archivo _article.html.erb en articles folder y renderizarlo en index de articles
+```
+<%= render "article" %>
+
+```
+Debe funcnionar de la misma manera que antes
+
+## 1. Renderizar el article en show 
+una vez creado el parcial en articles folder y renderizarlo en el profile del user o show
+```
+<%= render "articles/article" %>
+
+```
+No va a funcnionar 
+## Para resolverlo en el controlador de usuarios en show method se puede agregar esta linea 
+```
+@articles = @user.articles
 ```
 
+### O en el each en lugar de @articles, cambiarlo por obje y en el render 
+```
+<%= render "articles/article", obj: articles %>
 
+```
+Hacer commits de los cambios
 
 
 
