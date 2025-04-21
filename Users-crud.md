@@ -161,7 +161,10 @@ en views de articles
 
  @article =   @user.articles.paginate(page: params[:page], per_page: 50)
 ```
+ ```
+<%= will_paginate @users, container: => false %>
 
+```
 
 
 
