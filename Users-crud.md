@@ -53,7 +53,9 @@ user.save
 ```
 La imaagen debe cambiar si se recarga 
 
-
+# Desplegar los articulos de ese usuario 
+Hay que tomar el mismo formato de articles con sus respectivas accions y agregarlo al show page 
+```
 
 
 
