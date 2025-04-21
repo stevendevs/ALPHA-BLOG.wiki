@@ -117,8 +117,9 @@ tambien se puede agregar link a los usuarios
 
 # Clean up layout 
 
+## Debajo del gravatar 
 
-
+```
 
 
 
