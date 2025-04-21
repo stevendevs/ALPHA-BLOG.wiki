@@ -111,11 +111,11 @@ tambien se puede agregar link a los usuarios
 <%= time_ago_in_words(user.created_at) %> 
 
 
-
-
  
 ```
 
+
+# Clean up layout 
 
 
 
