@@ -153,8 +153,13 @@ gem 'will_paginate', '~> 4.0'
 ```
 en views de articles
 ```
-<%= will_paginate @articles %>
+<%= will_paginate @articles, container: => false %>
 
+```
+### Mismo codigo para users en show controller
+```
+
+ @article =   @user.articles.paginate(page: params[:page], per_page: 50)
 ```
 
 
