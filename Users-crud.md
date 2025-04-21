@@ -1,0 +1,51 @@
+# Gravatar 
+
+## Para poder usar fotos del correo del usuario
+Primero debes crear una cuenta
+
+## Busca how to use Gravata / ruby 
+```
+rails c
+
+email_address = "kevinalpizar1998@gmail.com"
+```
+Usar el image hash
+
+```
+hash = Digest::MDS.hexdigest(email_address)
+
+image_src = "https://www.gravatar.com/avatar/#{hash}"
+```
+pegarlo en la web y para cambiar el tamaño =200 por ejemplo
+
+## Crear el codigo para poder mostrarlo en show.html.erb
+
+```
+<% gravatar_for @user %>
+```
+Error porque no se ha creado gravatar_for method
+
+## Crear metodo 
+app/helper/application_helper.rb
+```
+def gravatar(user, options = { size:80 })
+email_address = user.email.downcase
+hash = Digest::MDS.hexdigest(email_address)
+size = options[:size]
+gravatar_url =  "https://www.gravatar.com/avatar/#{hash}?={size}"
+image_tag(gravatar_url, alt: user:name)
+end
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
