@@ -129,21 +129,33 @@ redirect_to user_path
 o 
 @user 
 ```
-## # Agregar link a el usuario en by nombre de usuario
+### Agregar link a el usuario en by nombre de usuario
 
 
 ```
 <%= if article.user %> 
-<%= link_to article.user.name, user_path(arti cle.user) %> 
+<%= link_to article.user.name, user_path(article.user) %> 
 <%= end %> 
 ```
+# Pagination 
 
+## Instalar la gema al genfile
 
+```
+gem 'will_paginate', '~> 4.0'
 
+```
+[Link a wiil_pagy](https://github.com/mislav/will_paginate)
 
+### En article controller 
+```
+ @article =   Article.paginate(page: params[:page], per_page: 50)
+```
+en views de articles
+```
+<%= will_paginate @articles %>
 
-
-
+```
 
 
 
