@@ -117,9 +117,105 @@ tambien se puede agregar link a los usuarios
 
 # Clean up layout 
 
-## Debajo del gravatar 
+## Debajo del gravatar en show de users
 
 ```
+<%= link_to "Edit youy profile", edit_user_path(quser)  %> 
+```
+## Hacer que cuando el usuario edite su perfil  redirija a el usuario
+
+```
+redirect_to user_path
+o 
+@user 
+```
+## # Agregar link a el usuario en by nombre de usuario
+
+
+```
+<%= if article.user %> 
+<%= link_to article.user.name, user_path(arti cle.user) %> 
+<%= end %> 
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
