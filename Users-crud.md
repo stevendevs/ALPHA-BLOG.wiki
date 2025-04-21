@@ -83,5 +83,36 @@ No va a funcnionar
 ```
 Hacer commits de los cambios
 
+## Crear el index de users 
+en el controlador de usuarios 
+
+```
+def index 
+
+@users = User.all
+end 
+```
+Luego crear una vista en views/users/index 
+tambien se puede agregar link a los usuarios
+
+```
+<%= link_to "Bloggers", users_path  %> 
+```
+### El contenido Es similar a los articles 
+
+```
+<%= link_to gravatar_for(user, size: 150) %> 
+<%= user.articles.count %> 
+
+```
+
+
+
+
+
+
+
+
+
 
 
