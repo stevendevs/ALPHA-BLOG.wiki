@@ -102,8 +102,15 @@ tambien se puede agregar link a los usuarios
 
 ```
 <%= link_to gravatar_for(user, size: 150) %> 
-<%= user.articles.count %> 
+<%= pluralize(user.articles.count, "article")   %> 
+<%= link_to "View Profile", user  %> 
+<%= link_to "Edit profile", edit_user_path(user)  %> 
 
+
+<%= time_ago_in_words(article.created_at) %> 
+
+
+ 
 ```
 
 
