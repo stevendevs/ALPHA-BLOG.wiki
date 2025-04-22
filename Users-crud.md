@@ -252,6 +252,171 @@ continue
 ```
 Si funcniona todo está bien
 
+## Ahora trabajar en el create action 
+
+### -  Completed create and destroy actions for sessions controller to log users in and out.
+```
+rails c
+```
+Ahora definir el usuario
+```
+user = User.find_by(email: params[:session][:email]    )
+```
+
+Para demostracion en consola se puede solo hacer también solo lo siguiente
+```
+user = User.find_by(email: "udemylevinalpizar@gmail.com"    )
+```
+para password
+```
+User.authenticate("passowrd")
+```
+Tambien se puede hacer el param hash
+si hay error da nil con correo y con contraseña da false
+## Agregar el codigo al create accion
+```
+def create
+user = User.find_by(email: params[:sessions ][:email].downcase )
+if user && user.authenticate(params[:session][:password])
+session[:user_id] = user.id 
+flash[:notice] = "Logged in successfully"
+redirect_to user
+else
+flash.now[:alert] = "There was something wrong"
+render :new
+
+
+end
+
+end
+```
+si no existe 
+
+
+
+
+### - Added log in and log out links to navigation partial.
+En el parcioal de navegacion 
+```
+<%= link_to "Log in", login_path  %>
+<%= link_to "Logout", logout_path, method: :delete  %>
+
+```
+### Destruir una session
+
+```
+destroy
+session[:user_id] = nil
+flash[:notice] = "Logged out"
+redirect_to root_path
+end
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
