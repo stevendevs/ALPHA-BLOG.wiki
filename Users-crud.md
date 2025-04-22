@@ -276,17 +276,15 @@ si hay error da nil con correo y con contraseña da false
 ## Agregar el codigo al create accion
 ```
 def create
-user = User.find_by(email: params[:sessions ][:email].downcase )
-if user && user.authenticate(params[:session][:password])
-session[:user_id] = user.id 
-flash[:notice] = "Logged in successfully"
-redirect_to user
-else
-flash.now[:alert] = "There was something wrong"
-render :new
-
-
-end
+   user = User.find_by(email: params[:session][:email].downcase)
+     if user && user.authenticate(params[:session][:password])
+       session[:user_id] = user.id
+       flash[:notice] = "Logged in successfully"
+       redirect_to user
+     else
+       flash.now[:alert] = "There was something wrong with your login details"
+       render 'new'
+     end
 
 end
 ```
@@ -298,22 +296,24 @@ si no existe
 ### - Added log in and log out links to navigation partial.
 En el parcioal de navegacion 
 ```
-<%= link_to "Log in", login_path  %>
-<%= link_to "Logout", logout_path, method: :delete  %>
+    <%= link_to 'Log in', login_path %>
+       </li>
+       <li class="nav-item">
+         <%= link_to 'Logout', logout_path, method: :delete %>
 
 ```
 ### Destruir una session
 
 ```
 destroy
-session[:user_id] = nil
-flash[:notice] = "Logged out"
-redirect_to root_path
+  session[:user_id] = nil
+     flash[:notice] = "Logged out"
+     redirect_to root_path
 end
 ```
 
 
-
+[Link a la documentacion de sessiones](https://guides.rubyonrails.org/action_controller_overview.html#session)
 
 
 
