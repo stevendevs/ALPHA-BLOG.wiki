@@ -247,8 +247,10 @@ params
 en el param hash está el email y password
 ```
 params[:session][:email]
+params[:session][:password]
+continue
 ```
-
+Si funcniona todo está bien
 
 
 
