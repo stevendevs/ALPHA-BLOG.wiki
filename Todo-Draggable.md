@@ -1,3 +1,86 @@
+# Part 1
+## app\views\articles\_article.html.erb
+```
+<li draggable="true">
+
+```
+## app\views\articles\index.html.erb
+```
+<li draggable="true">
+
+```
+
+## app\views\articles\index.html.erb
+```
+<li draggable="true">
+
+```
+
+
+## Controlador stimulus
+```
+-/bin/rails g stimulus reorder
+```
+
+## controllers\reorder_controller.js
+```
+
+  dragstart(event) {
+    console.log(event);
+    const dataNode = this.getDataNode(event.target);
+    console.log(dataNode);
+  }
+
+```
+
+## 
+```
+<li 
+  class="list-row flex justify-between items-center p-4"
+  draggable="true"
+  data-reorderable-id="<%= article.id %>">
+```
+
+## conrolador 
+```
+
+import { Controller } from "@hotwired/stimulus"
+
+// Connects to data-controller="reorder"
+export default class extends Controller {
+  connect() {
+    console.log("Reorder controller connected");
+  }
+
+  dragstart(event) {
+    console.log(event);
+    const dataNode = this.getDataNode(event.target);
+    console.log(dataNode);
+    event.dataTransfer.effectAllowed = "mode";
+  }
+
+  getDataNode(node) {
+    return node.closest("[data-reorderable-id]");
+  }
+}
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 you've got a to-do app and you want to
 be able to move those to-dos around now
 you could have some buttons to do that
